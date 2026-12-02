@@ -45,6 +45,11 @@ export async function middleware(request: NextRequest) {
     if (!SAFE_METHODS.has(request.method) && !sameOrigin(request)) {
       return NextResponse.json({ ok: false, error: 'طلب مرفوض.' }, { status: 403 });
     }
+    // حد لحجم الطلبات (عدا رفع الملفات) — يمنع إرهاق الخادم بطلبات ضخمة
+    const length = Number(request.headers.get('content-length') || 0);
+    if (length > 1_000_000 && !pathname.endsWith('/files')) {
+      return NextResponse.json({ ok: false, error: 'الطلب كبير جداً.' }, { status: 413 });
+    }
     return NextResponse.next();
   }
 

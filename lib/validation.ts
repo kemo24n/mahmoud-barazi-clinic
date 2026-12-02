@@ -116,7 +116,7 @@ export const caseSchema = z.object({
   patientId: z.string().uuid(),
   title: z.string().min(3, 'يرجى إدخال اسم الحالة.'),
   diagnosis: z.string().optional(),
-  teeth: z.array(z.number().int()).optional(),
+  teeth: z.array(z.number().int()).max(32).optional(),
   description: z.string().optional(),
   treatment: z.string().optional(),
   status: z.enum(['OPEN', 'IN_TREATMENT', 'COMPLETED', 'ON_HOLD']).optional(),
@@ -242,7 +242,7 @@ export const workingHoursSchema = z.array(
     breakEnd: z.string().regex(/^\d{2}:\d{2}$/).optional().or(z.literal('')),
     isClosed: z.boolean(),
   }),
-);
+).max(7);
 
 // ───────── التقويم ─────────
 
